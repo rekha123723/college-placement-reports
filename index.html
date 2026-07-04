@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>PLACEMENT RECORDS LOOKUP</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class ="Container">
+    <h1>Find Your College Placement Report</h1>
+    <p>
+        Enter the college details to view placement
+        statistics and company-wise selections.
+    </p>
+    <form action="/search" method="POST">
+
+<div class="search-row">
+
+    <div class="input-box">
+        <label>College Name:</label>
+        <input type="text" name="CollegeName" required>
+    </div>
+
+    <div class="input-box">
+        <label>College Code:</label>
+        <input type="text" name="CollegeCode" required>
+    </div>
+
+    <div class="input-box">
+        <label>Year:</label>
+        <input type="number" name="Year" required>
+    </div>
+
+</div>
+
+<button type="submit" class="search-btn">SEARCH</button>
+
+</form>
+    <hr>
+    {% if found == True%}
+    <h2>Placement Report found successfully!</h2>
+    <button type="button">Download Report</button>
+
+    <h1>Placement Summary</h1>
+    <div>
+        {{tables | safe}}
+
+    </div>
+    {% elif found == False %}
+    <h2 style="color:red;">TRY AGAIN (No records found!)</h2>
+    {% endif %}
+    <h2>Package Wise Distribution</h2>
+    <h2>Year Wise Placement Trend</h2>
+    </div>
+</body>
+</html>
